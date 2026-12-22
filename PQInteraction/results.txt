@@ -1,0 +1,83 @@
+k = 8660.0 eV
+
+[1] coefficients: GE(uniform) GE(rhombic min..max over 3x3 apex choices) GM
+  self                             4.3946    4.5991..  6.2686   +1.3316
+  edge, coplanar 180               1.8739    1.2628..  2.4518   -0.0937
+  edge, 109.47                     2.0746    1.4936..  2.7422   -0.1355
+  edge, tetra 70.53                2.4198    1.9497..  3.2511   -0.2245
+  vertex, coplanar same way up     1.0557    0.8200..  1.4452   -0.0126
+  face-to-face d=0L                4.3946    4.5991..  6.2686   -1.3316
+  face-to-face d=0.1L              3.3385    3.4952..  4.3212   -0.5804
+  face-to-face d=0.25L             2.4223    2.5091..  2.8642   -0.2294
+  face-to-face d=0.5L              1.6136    1.6471..  1.7633   -0.0714
+  face-to-face d=1L                0.9310    0.9386..  0.9626   -0.0144
+  tetra check vs tetra(): 2.419845888404913 -0.22445560885427915
+
+[2] hinge scan, J/k (opposite charges have -J)
+     5.00  b=0 4.0852  b=1 5.1490
+    20.00  b=0 3.4507  b=1 4.0996
+    40.00  b=0 2.9154  b=1 3.3111
+    60.00  b=0 2.5607  b=1 2.8283
+    70.53  b=0 2.4198  b=1 2.6443
+    90.00  b=0 2.2183  b=1 2.3880
+   109.47  b=0 2.0746  b=1 2.2101
+   140.00  b=0 1.9351  b=1 2.0408
+   180.00  b=0 1.8739  b=1 1.9676
+
+[3] tetryon (n=1 faces): pair energy /k and total field energy /k
+  4-0: pair b0 +14.5193 b1 +15.8660 | total b0 23.3090 b1 28.6967
+  3-1: pair b0 -0.0000 b1 -0.0000 | total b0 8.7897 b1 11.8463
+  2-2: pair b0 -4.8398 b1 -5.2887 | total b0 3.9500 b1 6.2295
+
+[5] fixed-flux exact (many-body) check, planar, per PQ, b2=1
+  same [ 2.8633  5.1533  7.4018  9.6329 11.8544 14.0702 16.282 ]
+  alternating [2.8633 2.1971 1.9424 1.8051 1.7184 1.6584 1.6141]
+
+[6] lowest sign pattern by exhaustive search, planar n<=4, b2=0 and 1
+  n=2 b2=0: min -2.9295 net 0; alternating -2.4541 net 2
+  n=2 b2=1: min -3.0359 net 0; alternating -2.6973 net 2
+  n=3 b2=0: min -8.6742 net 1; alternating -7.6635 net 3
+  n=3 b2=1: min -9.2585 net 1; alternating -8.3874 net 3
+  n=4 b2=0: min -17.1532 net 0; alternating -15.6913 net 4
+  n=4 b2=1: min -18.3927 net 2; alternating -17.1320 net 4
+
+[7] tetryon with n^2 PQs per fascia, pair energy per PQ /k (uniform)
+  n=1 N=4: +3.6298 +3.9665 -0.0000 -0.0000 -1.2099 -1.3222 (4-0 b0,b1; 3-1; 2-2)
+  n=2 N=16: +1.3271 +1.4307 -0.6135 -0.6743 -1.2604 -1.3760 (4-0 b0,b1; 3-1; 2-2)
+  n=3 N=36: +0.4901 +0.5184 -0.8515 -0.9319 -1.2987 -1.4154 (4-0 b0,b1; 3-1; 2-2)
+  n=4 N=64: +0.0506 +0.0418 -0.9807 -1.0707 -1.3245 -1.4416 (4-0 b0,b1; 3-1; 2-2)
+  n=5 N=100: -0.2222 -0.2531 -1.0627 -1.1584 -1.3428 -1.4602 (4-0 b0,b1; 3-1; 2-2)
+
+[4] planar fascia, uniform E-support, all same sign: pair energy per PQ /k
+  b2=0: increasing; 1:0.000 2:2.197 3:4.394 4:6.592 5:8.789 6:10.986 8:15.380 10:19.775 15:30.761 20:41.747 25:52.733 30:63.719 40:85.691 50:107.664 60:129.636
+  b2=1: increasing; 1:0.000 2:2.277 3:4.511 4:6.729 5:8.941 6:11.149 8:15.558 10:19.962 15:30.963 20:41.957 25:52.948 30:63.938 40:85.915 50:107.890 60:129.865
+  b2=mag only: increasing; 1:-0.000 2:0.080 3:0.116 4:0.138 5:0.153 6:0.163 8:0.178 10:0.188 15:0.202 20:0.210 25:0.215 30:0.219 40:0.223 50:0.226 60:0.229
+  fixed-size fascia, total electric energy increasing: True
+  electric self+pair per PQ: min 2.1974 at n= 1
+
+[4] planar fascia, uniform E-support, alternating: pair energy per PQ /k
+  b2=0: decreasing; 1:0.000 2:-0.614 3:-0.852 4:-0.981 5:-1.063 6:-1.120 8:-1.194 10:-1.241 15:-1.307 20:-1.342 25:-1.364 30:-1.379 40:-1.398 50:-1.410 60:-1.419
+     fit A+B/n+C/n^2: [-1.46    2.5585 -3.9156]  max resid 4.8e-04
+  b2=1: decreasing; 1:0.000 2:-0.674 3:-0.932 4:-1.071 5:-1.158 6:-1.219 8:-1.298 10:-1.348 15:-1.418 20:-1.454 25:-1.477 30:-1.493 40:-1.514 50:-1.526 60:-1.535
+     fit A+B/n+C/n^2: [-1.5779  2.6662 -3.9006]  max resid 4.8e-04
+  b2=mag only: decreasing; 1:-0.000 2:-0.061 3:-0.080 4:-0.090 5:-0.096 6:-0.099 8:-0.104 10:-0.107 15:-0.111 20:-0.112 25:-0.114 30:-0.114 40:-0.115 50:-0.116 60:-0.116
+     fit A+B/n+C/n^2: [-0.1179  0.1077  0.015 ]  max resid 1.3e-07
+  fixed-size fascia, total electric energy increasing: True
+  electric self+pair per PQ: min 0.7787 at n= 60
+
+[4] planar fascia, rhombic E-support, all same sign: pair energy per PQ /k
+  b2=0: increasing; 1:0.000 2:2.069 3:4.213 4:6.380 5:8.557 6:10.740 8:15.115 10:19.497 15:30.464 20:41.440 25:52.420 30:63.402 40:85.368 50:107.336 60:129.306
+  b2=1: increasing; 1:0.000 2:2.149 3:4.330 4:6.518 5:8.710 6:10.903 8:15.293 10:19.684 15:30.666 20:41.650 25:52.635 30:63.620 40:85.591 50:107.563 60:129.534
+  b2=mag only: increasing; 1:-0.000 2:0.080 3:0.116 4:0.138 5:0.153 6:0.163 8:0.178 10:0.188 15:0.202 20:0.210 25:0.215 30:0.219 40:0.223 50:0.226 60:0.229
+  fixed-size fascia, total electric energy increasing: True
+  electric self+pair per PQ: min 3.1343 at n= 1
+
+[4] planar fascia, rhombic E-support, alternating: pair energy per PQ /k
+  b2=0: decreasing; 1:0.000 2:-0.536 3:-0.764 4:-0.894 5:-0.978 6:-1.038 8:-1.117 10:-1.169 15:-1.242 20:-1.281 25:-1.306 30:-1.324 40:-1.347 50:-1.361 60:-1.371
+     fit A+B/n+C/n^2: [-1.4197  3.0661 -5.8786]  max resid 7.3e-04
+  b2=1: decreasing; 1:0.000 2:-0.597 3:-0.845 4:-0.984 5:-1.074 6:-1.137 8:-1.222 10:-1.275 15:-1.352 20:-1.394 25:-1.420 30:-1.438 40:-1.462 50:-1.476 60:-1.487
+     fit A+B/n+C/n^2: [-1.5376  3.1739 -5.8636]  max resid 7.3e-04
+  b2=mag only: decreasing; 1:-0.000 2:-0.061 3:-0.080 4:-0.090 5:-0.096 6:-0.099 8:-0.104 10:-0.107 15:-0.111 20:-0.112 25:-0.114 30:-0.114 40:-0.115 50:-0.116 60:-0.116
+     fit A+B/n+C/n^2: [-0.1179  0.1077  0.015 ]  max resid 1.3e-07
+  fixed-size fascia, total electric energy increasing: True
+  electric self+pair per PQ: min 1.7637 at n= 60
