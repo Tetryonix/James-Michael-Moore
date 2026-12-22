@@ -4,7 +4,8 @@
 usage: run_assemblies.py STL_DIR [particles | levels [STL numbers]]
 Facet encoding (checked against the CAD preview): vertex 0 = E apex, vertices 1, 2 = base corners,
 counter-clockwise from outside. Charges are not in the STLs: VIS lists those read off the preview;
-the rest follow from the tetryon make-up of each quark and opposite charge on bonded faces.
+the rest follow from the tetryon make-up of each quark, opposite charge on bonded faces, and the lepton and
+baryon plates.
 """
 import glob
 import itertools
@@ -47,7 +48,18 @@ def charges(k, T):
     sols = [()]
     for t, o in enumerate(opts):
         sols = [s+p for s in sols for p in o if all((s+p)[i] == -(s+p)[j] for i, j in B if i//4 == t)]
-    return np.array(sols), B
+    sols = np.array(sols)
+    if k in (13, 14):                     # lepton plates: the six faces meeting at the shared edge are alike
+        V, c = np.unique(np.round(T.reshape(-1, 3), 3)+0., axis=0, return_counts=True); hub = V[c == c.max()]
+        inner = np.array([sum(np.abs(t-h).max(1).min() < .01 for h in hub) == 2 for t in T])
+        sols = np.array([x for x in sols if (x[inner] == (-1 if k == 13 else 1)).all()])
+    if k in (15, 16):                     # baryon plates: 6-fan + 5-fan of free faces around the common vertex
+        V, c = np.unique(np.round(T.reshape(-1, 3), 3)+0., axis=0, return_counts=True); hub = V[c.argmax()]
+        free = [i for i in range(N) if i not in {x for b in B for x in b} and np.abs(T[i]-hub).max(1).min() < .01]
+        assert len(free) == 11
+        sols = np.array([x for x in sols if (x[free] > 0).sum() == {15: 10, 16: 7}[k]])
+    assert len(sols) == 1, (k, len(sols))
+    return sols, B
 
 
 def cell(a):
@@ -94,7 +106,7 @@ def particles(d, pool):
             P = np.array(list(itertools.product((1, -1), repeat=12))); net = P.sum(1)
             for lab, w in W.items():
                 J = np.tensordot(w, M, 1); v = .5*np.einsum('ki,ij,kj->k', P, J, P); mine = .5*s[0]@J@s[0]; sel = net == s[0].sum()
-                print(f"      {lab:9s} rank among same net charge {int((v[sel] < mine-1e-6).sum())+1}/{sel.sum()}, lowest {v[sel].min():+.2f}; among all 4096: {int((v < mine-1e-6).sum())+1}, lowest {v.min():+.2f}")
+                print(f"      {lab:9s} rank among same net charge {int((v[sel] < mine-.02).sum())+1}/{sel.sum()}, lowest {v[sel].min():+.2f}; among all 4096: {int((v < mine-.02).sum())+1}, lowest {v.min():+.2f}")
         if k in (11, 15):
             tot = X[:, 0]+len(T)*GE(T[0], T[0], 4, True)/2
             print(f"      total electrostatic energy incl. self: {rng(tot)} k = {rng(tot*K)} keV")

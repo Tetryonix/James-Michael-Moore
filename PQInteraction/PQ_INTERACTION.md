@@ -10,6 +10,7 @@ framework postulates. It tests what follows *if* those postulates hold. It is no
 > in-plane N–S dipole, added in **section 7**. It changes two statements below: the hinge angle (3.4) and the
 > same-sign fascia (4). **Section 8** uses the real CAD assemblies and $\Omega_Q=0.0012$. It finds one real selection
 > (the neutral tetryon prefers $n=1$), which overturns the folding bullet in section 4.
+> **Section 9** reruns everything with polarity opposed on opposite faces, and fixes the last ambiguous charges from the particle plates.
 
 ## 1. Result
 
@@ -191,8 +192,9 @@ So $\Omega_Q$ fixes $q_Q$, and $\beta$ remains undetermined. Results below use $
 * Vertex 1 of each facet is the E apex; vertices 2, 3 are the N/S corners. Matched against the preview image: every sampled
   cell for quarks and leptons, 101 of 104 for the two nucleons.
 * **Charge is not in the STLs.** Neutral, positive and negative tetryons are the same file; so are electron, positron and both neutrinos.
-  Charges were read from the preview, then completed using the tetryon make-up and opposite charge across bonds. This is unique except
-  for the neutrinos (6 patterns), proton (2) and neutron (2), where ranges are given.
+  Charges were read from the preview, then completed using the tetryon make-up and opposite charge across bonds. The last
+  hidden faces follow from the lepton plates (the six inner faces are alike) and the baryon plates (fans of 10+/1− for the proton,
+  7+/4− for the neutron). Every particle now has exactly one pattern.
 
 ### 8.3 Pair energies (units of $k=8.66$ keV)
 
@@ -203,17 +205,17 @@ So $\Omega_Q$ fixes $q_Q$, and $\beta$ remains undetermined. Results below use $
 | up | +37.0 | +37.9 | +25.4 |
 | down | −4.97 | −5.64 | −18.6 |
 | electron | +114.2 | +118.5 | +100.0 |
-| neutrino | −16.6…−11.4 | −16.6…−11.3 | −36.3…−18.5 |
-| proton | +36.1…+43.9 | +36.3…+44.5 | +8.6…+16.7 |
-| neutron | −49.5…−44.0 | −50.7…−44.7 | −81.0…−70.6 |
-| deuteron | −27.0…−16.1 | −27.9…−16.0 | −87.6…−65.0 |
+| neutrino | −16.6 | −16.6 | −36.3 |
+| proton | +43.9 | +44.5 | +8.6 |
+| neutron | −44.0 | −44.7 | −81.0 |
+| deuteron | −16.1 | −16.0 | −87.6 |
 
-* **The up quark's [10-2] pattern is the lowest of the 66 patterns with its charge** (electric; also with the N–S term at $\gamma^2=0.469$; 4th with
-  circulation alone). The down quark's is 69th of 495 electrically and 3rd of 495 with the N–S term.
+* **The up quark's [10-2] pattern ties with three others for the lowest of the 66 patterns with its charge** (electric). An earlier version called
+  it the single lowest; the tie had been hidden by rounding. With the N–S term at $\gamma^2=0.469$ it is the single lowest; 4th with circulation alone. The down quark's is 69th of 495 electrically and 3rd of 495 with the N–S term.
 * **The electron is strongly self-repelling.** Its electrostatic energy including self-energy is 1.31 MeV, against a rest energy of 0.511 MeV
   (0.497 MeV in this framework). As a true charge $e$ at this size it carries more field energy than its mass allows.
-* **The deuteron is attractive but too weakly.** Proton–neutron coupling is −0.12 to −0.14 MeV (electric; −0.07 to −0.14 MeV over all cases
-  with $\beta\le1,\gamma\le1$). The measured binding energy is 2.22 MeV, at least 16 times larger. These terms alone do not give the nuclear force.
+* **The deuteron is attractive but too weakly.** Proton–neutron coupling is −0.138 MeV (electric; −0.125 to −0.138 MeV over the cases
+  run with $\beta\le1,\gamma\le1$). The measured binding energy is 2.22 MeV, at least 16 times larger. These terms alone do not give the nuclear force.
 
 ### 8.4 Populating the real fasciae ($n^2$ PQs each, fixed PQ size)
 
@@ -227,6 +229,8 @@ Pair energy per PQ, in $k$:
 | electron, electric | +9.516 | +4.488 | +2.681 | +1.737 | | falls |
 | up, electric | +3.084 | +0.806 | −0.028 | −0.468 | | falls |
 | down, electric | −0.414 | −1.067 | −1.327 | −1.468 | | falls |
+| neutrino, electric | −1.382 | −1.335 | −1.352 | −1.366 | | falls after $n=2$, planar limit is lower |
+| neutrino, $\beta=1,\gamma^2=0.469$ | **−3.027** | −2.346 | −2.078 | −1.936 | | rises to $n=4$ |
 | down, $\beta=1,\gamma^2=0.469$ | −1.551 | −1.128 | −1.049 | −1.033 | | rises to $n=4$; larger $n$ untested |
 
 **The neutral tetryon selects $n=1$**, without fitting: a neutral tetryon with more PQs has higher energy per PQ than the same PQs arranged as
@@ -234,3 +238,66 @@ $n=1$ tetryons. It needs $\beta\lesssim5$ and disappears if circulation dominate
 
 **No rule covers all particles.** The electron always lowers its energy per PQ by growing, opposite to the framework's count of 1. Nothing
 here singles out 625. A missing principle is still required for charged leptons and baryons.
+
+## 9. Charge polarity opposed on opposite faces
+
+Code: `run_two_sided.py STL_DIR check|particles|levels`; output: `results_two_sided.txt`. Electric term only. The rule can be read in three ways:
+
+* **T, label:** the PQ has one true charge $sq_Q$, and the opposite sign is how its circulation looks from behind. This is sections 1–8.
+* **D, two charged faces:** $+sq_Q$ on the outer face and $-sq_Q$ on the inner, a thickness $t=0.01L$ apart (as in the `planck_quoin` CAD
+  file). Ordinary electrostatics; each PQ has zero net charge.
+* **V, seen polarity:** each PQ acts with the sign of the face turned towards the other: $U_{ij}=s_is_j\eta_{ij}\eta_{ji}kG^E_{ij}$, $\eta=\pm1$.
+
+### 9.1 Far field against the Coulomb plates
+
+Electron–proton $U R/(kL)$ over 48 directions. Coulomb's law with nett charges −12 and +12 requires −144.
+
+| | mean at $R=40L$ | range |
+|---|---|---|
+| T | −144 | −145.4…−142.6 |
+| D | 0 | 0 ($<10^{-7}$) |
+| V | +1.8 | −18…+30, sign depends on direction |
+
+**Only T reproduces the Coulomb plates.** In D a proton and an electron do not attract. In V they attract or repel depending on orientation.
+Under D, "nett charge ±12" would produce no force, so the nett-charge counting itself loses its meaning.
+
+### 9.2 Assemblies
+
+| | T pair ($k$) | D pair ($k$) | V pair ($k$) | T total (keV) | D total (keV) |
+|---|---|---|---|---|---|
+| neutral tetryon | −6.26 | −0.004 | −6.26 | 54 | 9.4 |
+| up | +37.0 | +0.013 | +35.6 | 646 | 28.3 |
+| down | −4.97 | +0.001 | +17.0 | 283 | 28.2 |
+| electron | +114.2 | +0.038 | +57.6 | 1315 | 28.5 |
+| neutrino | −16.6 | +0.006 | +5.9 | 182 | 28.2 |
+| proton | +43.9 | +0.07 | +104 | 1357 | 85 |
+| neutron | −44.0 | +0.06 | +89 | 596 | 85 |
+| proton–neutron coupling | −138 keV | +0.03 keV | −153 keV | | |
+
+* **D removes the electron's excess energy** (28.5 keV, well under its 511 keV; 225 keV if $t=0.1L$), since the field is confined between the faces.
+  It also removes the binding: tetryon pair energy is about −0.03 keV and the deuteron is not bound.
+* **V** makes nucleons strongly self-repelling, and puts the framework's own patterns high in energy (up 57th of 66, down 385th of 495).
+
+### 9.3 Populations ($n=1,2,3,4$; pair energy per PQ, $k$)
+
+| | T | D | V |
+|---|---|---|---|
+| neutral tetryon | **−1.565**, −1.464, −1.446, −1.439 | −0.0009, −0.0010, −0.0011, −0.0012 | same as T |
+| electron | +9.52, +4.49, +2.68, +1.74 | +0.0032, +0.0010, +0.0002, −0.0002 | +4.80, +2.09, +0.87, +0.29 |
+| neutrino | −1.38, −1.34, −1.35, −1.37 | +0.0005, −0.0004, −0.0008, −0.0010 | +0.49, −0.42, −0.54, −0.67 |
+| up | +3.08, +0.81, −0.03, −0.47 | +0.0010, −0.0025, −0.0038, −0.0044 | +2.96, +0.61, −0.13, −0.57 |
+| down | −0.41, −1.07, −1.33, −1.47 | +0.0001, −0.0030, −0.0041, −0.0047 | +1.42, +0.05, −0.60, −0.89 |
+
+Under D nothing selects $n=1$, and differences are below 0.1 keV per PQ. V keeps the tetryon's $n=1$ but no other. Opposed faces are therefore
+not the missing principle.
+
+### 9.4 Fascia as "Higgs boson"
+
+Calling each charged fascia a Higgs boson changes no number here: $q=e/12$ per facet was already the input. The name conflicts with the
+measured particle, which is electrically neutral with a mass of 125 GeV. A fascia here has charge $e/12$ and energy 41.4 keV (lepton) or 25.9 MeV
+(baryon, 625 quanta), lower by factors of about 3,000,000 and 4,800.
+
+### 9.5 Checks
+
+D kernel converged to $5\times10^{-5}$ between the two finest quadratures; its self-energy is 7% below the ideal parallel-plate value, as expected from
+edge fringing. The T column reproduces section 8.

@@ -34,24 +34,24 @@ positron        +114.20    -4.25    -39.28 |            +114.20            +118.
       b=1       rank among same net charge 1/1, lowest +118.45; among all 4096: 4095, lowest -21.28
       b=1,g=eq  rank among same net charge 1/1, lowest +100.01; among all 4096: 4095, lowest -37.38
       b=1,g=1   rank among same net charge 1/1, lowest +79.17; among all 4096: 4095, lowest -58.57
-neutrino      -16.6..-11.4-0.1..+0.9-41.9..-13.1 |       -16.6..-11.4       -16.6..-11.3       -36.3..-18.5       -58.6..-26.6  [6] +{6} of 12
-      electric  rank among same net charge 441/924, lowest -19.51; among all 4096: 621, lowest -19.51
-      b=1       rank among same net charge 481/924, lowest -21.28; among all 4096: 805, lowest -21.28
-      b=1,g=eq  rank among same net charge 141/924, lowest -37.38; among all 4096: 285, lowest -37.38
-      b=1,g=1   rank among same net charge 117/924, lowest -58.57; among all 4096: 351, lowest -58.57
-anti-neutrino -16.6..-11.4-0.1..+0.9-41.9..-13.1 |       -16.6..-11.4       -16.6..-11.3       -36.3..-18.5       -58.6..-26.6  [6] +{6} of 12
+neutrino         -16.58    +0.06    -41.93 |             -16.58             -16.64             -36.32             -58.57  [1] +{6} of 12
       electric  rank among same net charge 19/924, lowest -19.51; among all 4096: 19, lowest -19.51
       b=1       rank among same net charge 67/924, lowest -21.28; among all 4096: 67, lowest -21.28
       b=1,g=eq  rank among same net charge 7/924, lowest -37.38; among all 4096: 7, lowest -37.38
       b=1,g=1   rank among same net charge 1/924, lowest -58.57; among all 4096: 1, lowest -58.57
-proton        +36.1..+43.9-0.7..-0.2-76.5..-41.9 |       +36.1..+43.9       +36.3..+44.5        +8.6..+16.7        -32.0..-5.5  [2] +{24} of 36
-      total electrostatic energy incl. self: +149.0..+156.7 k = +1290.1..+1357.0 keV
-neutron       -49.5..-44.0+0.7..+1.2-77.3..-42.4 |       -49.5..-44.0       -50.7..-44.7       -81.0..-70.6      -122.0..-93.1  [2] +{18} of 36
-deuteron      -27.0..-16.1-0.0..+0.9-152.4..-78.9 |       -27.0..-16.1       -27.9..-16.0       -87.6..-65.0     -168.5..-106.8  [4] +{42} of 72
-      beta^2 for Omega=0.0012 read as speed x perimeter: 1.335e+06; circulation P-N energy +0.4..+1.8 GeV; tetryon 0 -5.19 GeV
-   proton-neutron coupling /k: E, GM, GN: ['-15.9..-13.7', '-0.2..-0.0', '+1.1..+5.3']  keV: {'electric': '-137.7..-118.8', 'b=1': '-136.9..-117.4', 'b=1,g=eq': '-131.5..-95.7', 'b=1,g=1': '-125.4..-71.2'}
+anti-neutrino    -16.58    +0.06    -41.93 |             -16.58             -16.64             -36.32             -58.57  [1] +{6} of 12
+      electric  rank among same net charge 19/924, lowest -19.51; among all 4096: 19, lowest -19.51
+      b=1       rank among same net charge 67/924, lowest -21.28; among all 4096: 67, lowest -21.28
+      b=1,g=eq  rank among same net charge 7/924, lowest -37.38; among all 4096: 7, lowest -37.38
+      b=1,g=1   rank among same net charge 1/924, lowest -58.57; among all 4096: 1, lowest -58.57
+proton           +43.87    -0.66    -76.50 |             +43.87             +44.52              +8.62             -31.98  [1] +{24} of 36
+      total electrostatic energy incl. self: +156.70 k = +1357.00 keV
+neutron          -44.04    +0.70    -77.27 |             -44.04             -44.74             -81.01            -122.01  [1] +{18} of 36
+deuteron         -16.07    -0.04   -152.44 |             -16.07             -16.03             -87.58            -168.47  [1] +{42} of 72
+      beta^2 for Omega=0.0012 read as speed x perimeter: 1.335e+06; circulation P-N energy +1.02 GeV; tetryon 0 -5.19 GeV
+   proton-neutron coupling /k: E, GM, GN: ['-15.90', '-0.09', '+1.33']  keV: {'electric': '-137.70', 'b=1': '-136.93', 'b=1,g=eq': '-131.51', 'b=1,g=1': '-125.38'}
    blocks: ['proton', 'neutron']
-deuterium     -30.1..-22.5-4.3..-3.3-194.5..-120.8 |       -30.1..-22.5       -26.8..-18.2      -109.5..-83.5     -212.7..-147.6  [4] +{42} of 84
+deuterium        -22.53    -4.29   -194.47 |             -22.53             -18.25            -109.53            -212.72  [1] +{42} of 84
 
 n^2 PQs per fascia at fixed PQ size, alternating, facet charge = net n: pair energy per PQ /k
   tetryon 0 electric   n=1:-1.565 n=2:-1.464 n=3:-1.446 n=4:-1.439 n=5:-1.436 n=6:-1.434
@@ -74,8 +74,8 @@ n^2 PQs per fascia at fixed PQ size, alternating, facet charge = net n: pair ene
   electron  b=1,g=eq   n=1:+8.334 n=2:+4.562 n=3:+2.978 n=4:+2.087
   electron  b=1,g=1    n=1:+6.597 n=2:+4.506 n=3:+3.264 n=4:+2.478
   electron  circ only  n=1:+0.354 n=2:+0.124 n=3:+0.044 n=4:+0.004
-  neutrino  electric   n=1:-0.950 n=2:-1.044 n=3:-1.122 n=4:-1.173
-  neutrino  b=1        n=1:-0.946 n=2:-1.105 n=3:-1.202 n=4:-1.263
-  neutrino  b=1,g=eq   n=1:-1.544 n=2:-1.202 n=3:-1.169 n=4:-1.179
-  neutrino  b=1,g=1    n=1:-2.220 n=2:-1.313 n=3:-1.131 n=4:-1.084
-  neutrino  circ only  n=1:+0.004 n=2:-0.060 n=3:-0.081 n=4:-0.090
+  neutrino  electric   n=1:-1.382 n=2:-1.335 n=3:-1.352 n=4:-1.366
+  neutrino  b=1        n=1:-1.387 n=2:-1.410 n=3:-1.444 n=4:-1.465
+  neutrino  b=1,g=eq   n=1:-3.027 n=2:-2.346 n=3:-2.078 n=4:-1.936
+  neutrino  b=1,g=1    n=1:-4.880 n=2:-3.404 n=3:-2.795 n=4:-2.469
+  neutrino  circ only  n=1:-0.005 n=2:-0.075 n=3:-0.092 n=4:-0.099
