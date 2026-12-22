@@ -8,7 +8,8 @@ framework postulates. It tests what follows *if* those postulates hold. It is no
 
 > **Revised.** Sections 1–6 contain the electric and circulation terms only. The ZPF diagrams also show an
 > in-plane N–S dipole, added in **section 7**. It changes two statements below: the hinge angle (3.4) and the
-> same-sign fascia (4). The alternating-fascia conclusion stands.
+> same-sign fascia (4). **Section 8** uses the real CAD assemblies and $\Omega_Q=0.0012$. It finds one real selection
+> (the neutral tetryon prefers $n=1$), which overturns the folding bullet in section 4.
 
 ## 1. Result
 
@@ -47,7 +48,7 @@ Both the whole-triangle and rhombic supports were computed.
 **$\Omega_Q$ is a problem.** The repo's $h=m\Omega$ gives $\Omega=9.0\times10^{16}$ m²/s for $m_z$
 ($\beta\approx9\times10^{22}$), or $9.0\times10^{-3}$ m²/s for $m_n$ ($\beta\approx8.7\times10^3$). Both are
 faster than light around a PQ perimeter. The causal limit is $\Omega_Q\le3Lc=1.04\times10^{-6}$ m²/s.
-$\beta$ is therefore left free. The population conclusions below hold for every $\beta$.
+$\beta$ is therefore left free. (Section 8 covers the later value $\Omega_Q=0.0012$.) The population conclusions below hold for every $\beta$.
 
 ## 3. Coefficients
 
@@ -83,7 +84,8 @@ Pair energy per PQ, in $k$, whole-triangle support, $\beta=0$:
 * Alternating: falls at every step, towards about −1.46. Largest population wins; there is no stopping point.
 * This holds for $n=1\ldots60$, for both supports, and for the electric and magnetic parts separately,
   so no value of $\beta$ changes it.
-* Folding alternating fasciae into a tetryon does not help ($n\le5$): energy per PQ still falls at every step.
+* Folding alternating fasciae into a tetryon ($n\le5$, whole-triangle support): energy per PQ still falls at every step.
+  **With the rhombic field and the real apex orientations this reverses for the neutral tetryon; see section 8.**
 * With $\epsilon_{PQ}=m_nc^2=41.4$ keV $=4.78k$ added, total energy rises with every added PQ, because 4.78 exceeds 1.46.
 * The alternating pattern is not itself the lowest. Exhaustive search ($n=2,3,4$) finds lower patterns with smaller net charge.
 
@@ -162,3 +164,73 @@ preferred hinge angle is about 43° ($\beta=0$) or 27° ($\beta=1$), not 70.53°
 
 **Unresolved.** "Charge polarity is opposed on opposite faces of the same quoin" is natural for circulation, but for $q_Q$ it would make a PQ's
 net charge zero by Gauss's law, turning the Coulomb term into a short-range one. Here $q_Q$ is a true charge.
+
+## 8. Real assemblies (CAD suite v15) and $\Omega_Q=0.0012$
+
+Code: `run_assemblies.py STL_DIR`; output: `results_assemblies.txt`. The STL files are not copied into this repository.
+
+### 8.1 $\Omega_Q$
+
+$\Omega_Q/c^2=e/12$ holds numerically: $(e/12)c^2=1.19997\times10^{-3}$, against 0.0012 (0.002%). So $\Omega_Q$ and $q_Q$ are one input, not two:
+
+$$q_Q=\kappa\,\frac{\Omega_Q}{c^2}=\kappa\,\varepsilon_0\mu_0\Omega_Q,\qquad \kappa=1\ \text{ampere}$$
+
+* $\kappa$ is needed because (m²/s)/(m²/s²) is seconds, not coulombs. The match depends on the size of the ampere, so
+  this *defines* $\Omega_Q$ from $e$. It does not derive $e$.
+* It is not the $\Omega$ of $h=m\Omega$ for one quantum: $h/0.0012=5.52\times10^{-31}$ kg $=7.49\,m_n$.
+* It cannot also be speed × perimeter of a PQ. That gives $\beta=1155$ ($\beta^2=1.33\times10^6$), and circulation energies of about
+  −5.2 GeV for a neutral tetryon whose rest energy in this framework is 0.17 MeV. At $v\le c$ a loop with this $\Omega$ needs a
+  perimeter of at least 4.0 pm, over 1000 times the PQ's.
+
+So $\Omega_Q$ fixes $q_Q$, and $\beta$ remains undetermined. Results below use $\beta\le1$.
+
+### 8.2 What the STLs encode
+
+* All edges equal $L$ (scale 10 mm $=l_q$); every tetryon closes; bonded faces coincide (2 per quark, 8 per nucleon).
+  The only overlap is 0.03 mm (0.3% of $l_q$), in two proton–neutron tetryon pairs of the deuteron.
+* Vertex 1 of each facet is the E apex; vertices 2, 3 are the N/S corners. Matched against the preview image: every sampled
+  cell for quarks and leptons, 101 of 104 for the two nucleons.
+* **Charge is not in the STLs.** Neutral, positive and negative tetryons are the same file; so are electron, positron and both neutrinos.
+  Charges were read from the preview, then completed using the tetryon make-up and opposite charge across bonds. This is unique except
+  for the neutrinos (6 patterns), proton (2) and neutron (2), where ranges are given.
+
+### 8.3 Pair energies (units of $k=8.66$ keV)
+
+| Assembly | electric | + circulation ($\beta=1$) | + N–S at equal self-energy ($\gamma^2=0.469$) |
+|---|---|---|---|
+| neutral tetryon | −6.26 | −6.71 | −12.37 |
+| charged tetryon | +14.06 | +15.40 | +10.38 |
+| up | +37.0 | +37.9 | +25.4 |
+| down | −4.97 | −5.64 | −18.6 |
+| electron | +114.2 | +118.5 | +100.0 |
+| neutrino | −16.6…−11.4 | −16.6…−11.3 | −36.3…−18.5 |
+| proton | +36.1…+43.9 | +36.3…+44.5 | +8.6…+16.7 |
+| neutron | −49.5…−44.0 | −50.7…−44.7 | −81.0…−70.6 |
+| deuteron | −27.0…−16.1 | −27.9…−16.0 | −87.6…−65.0 |
+
+* **The up quark's [10-2] pattern is the lowest of the 66 patterns with its charge** (electric; also with the N–S term at $\gamma^2=0.469$; 4th with
+  circulation alone). The down quark's is 69th of 495 electrically and 3rd of 495 with the N–S term.
+* **The electron is strongly self-repelling.** Its electrostatic energy including self-energy is 1.31 MeV, against a rest energy of 0.511 MeV
+  (0.497 MeV in this framework). As a true charge $e$ at this size it carries more field energy than its mass allows.
+* **The deuteron is attractive but too weakly.** Proton–neutron coupling is −0.12 to −0.14 MeV (electric; −0.07 to −0.14 MeV over all cases
+  with $\beta\le1,\gamma\le1$). The measured binding energy is 2.22 MeV, at least 16 times larger. These terms alone do not give the nuclear force.
+
+### 8.4 Populating the real fasciae ($n^2$ PQs each, fixed PQ size)
+
+Pair energy per PQ, in $k$:
+
+| | n=1 | 2 | 3 | 4 | 6 | trend |
+|---|---|---|---|---|---|---|
+| neutral tetryon, electric | **−1.565** | −1.464 | −1.446 | −1.439 | −1.434 | rises to planar limit ≈ −1.42 |
+| neutral tetryon, $\beta=1$ | **−1.677** | −1.580 | −1.563 | −1.557 | −1.552 | rises to ≈ −1.54 |
+| neutral tetryon, $\beta=1,\gamma^2=0.469$ | **−3.093** | −2.403 | −2.122 | −1.971 | −1.814 | rises |
+| electron, electric | +9.516 | +4.488 | +2.681 | +1.737 | | falls |
+| up, electric | +3.084 | +0.806 | −0.028 | −0.468 | | falls |
+| down, electric | −0.414 | −1.067 | −1.327 | −1.468 | | falls |
+| down, $\beta=1,\gamma^2=0.469$ | −1.551 | −1.128 | −1.049 | −1.033 | | rises to $n=4$; larger $n$ untested |
+
+**The neutral tetryon selects $n=1$**, without fitting: a neutral tetryon with more PQs has higher energy per PQ than the same PQs arranged as
+$n=1$ tetryons. It needs $\beta\lesssim5$ and disappears if circulation dominates. It comes from the rhombic field and real apex orientations.
+
+**No rule covers all particles.** The electron always lowers its energy per PQ by growing, opposite to the framework's count of 1. Nothing
+here singles out 625. A missing principle is still required for charged leptons and baryons.

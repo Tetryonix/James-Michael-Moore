@@ -119,7 +119,8 @@ def fascia():
             print(f"  b2={b}: trend first breaks at", tuple(map(float, min(bad))) if bad else "never (dipole part has same trend)")
 
 
-part = sys.argv[1] if len(sys.argv) > 1 else "all"
-if part in ("pairs", "all"): pairs()
-if part in ("fascia", "all"): fascia()
-if part in ("angles", "all"): angles()
+if __name__ == "__main__":
+    part = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if part in ("pairs", "all"): pairs()
+    if part in ("fascia", "all"): fascia()
+    if part in ("angles", "all"): angles()
