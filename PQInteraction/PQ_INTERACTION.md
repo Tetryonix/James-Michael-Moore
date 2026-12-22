@@ -12,6 +12,9 @@ framework postulates. It tests what follows *if* those postulates hold. It is no
 > (the neutral tetryon prefers $n=1$), which overturns the folding bullet in section 4.
 > **Section 9** reruns everything with polarity opposed on opposite faces, and fixes the last ambiguous charges from the particle plates.
 
+> **Section 10** corrects the energy accounting: in the framework, rest energy is the PQ count alone, so the Coulomb energies here must not be
+> added to it or compared with it as mass.
+
 ## 1. Result
 
 $$
@@ -28,6 +31,8 @@ With $\beta=\Omega_Q/(3Lc)$ this is $J_{ij}=k\,[G^E_{ij}-\beta^2G^M_{ij}]$, wher
 $k=q_Q^2/(4\pi\varepsilon_0L)=8.66$ keV. The assembly energy is
 
 $$E=\sum_i\left(\epsilon_{PQ}+E^{self}_i\right)+\sum_{i<j}s_is_jJ_{ij}.$$
+
+(This sum treats charge as a substance storing energy of its own. That is an assumption of this note, not of the framework; see section 10.)
 
 $G^E,G^M$ are pure numbers fixed by separation and orientation.
 
@@ -212,8 +217,8 @@ So $\Omega_Q$ fixes $q_Q$, and $\beta$ remains undetermined. Results below use $
 
 * **The up quark's [10-2] pattern ties with three others for the lowest of the 66 patterns with its charge** (electric). An earlier version called
   it the single lowest; the tie had been hidden by rounding. With the N–S term at $\gamma^2=0.469$ it is the single lowest; 4th with circulation alone. The down quark's is 69th of 495 electrically and 3rd of 495 with the N–S term.
-* **The electron is strongly self-repelling.** Its electrostatic energy including self-energy is 1.31 MeV, against a rest energy of 0.511 MeV
-  (0.497 MeV in this framework). As a true charge $e$ at this size it carries more field energy than its mass allows.
+* **The electron's PQs repel strongly if charge is treated as a classical substance**: 0.99 MeV of pair energy, 1.31 MeV with self-energy. This is
+  not the electron's mass in the framework, which is 12 PQs = 0.497 MeV (section 10).
 * **The deuteron is attractive but too weakly.** Proton–neutron coupling is −0.138 MeV (electric; −0.125 to −0.138 MeV over the cases
   run with $\beta\le1,\gamma\le1$). The measured binding energy is 2.22 MeV, at least 16 times larger. These terms alone do not give the nuclear force.
 
@@ -274,7 +279,7 @@ Under D, "nett charge ±12" would produce no force, so the nett-charge counting 
 | neutron | −44.0 | +0.06 | +89 | 596 | 85 |
 | proton–neutron coupling | −138 keV | +0.03 keV | −153 keV | | |
 
-* **D removes the electron's excess energy** (28.5 keV, well under its 511 keV; 225 keV if $t=0.1L$), since the field is confined between the faces.
+* **D gives the electron little classical field energy** (28.5 keV; 225 keV if $t=0.1L$), since the field is confined between the faces.
   It also removes the binding: tetryon pair energy is about −0.03 keV and the deuteron is not bound.
 * **V** makes nucleons strongly self-repelling, and puts the framework's own patterns high in energy (up 57th of 66, down 385th of 495).
 
@@ -291,13 +296,32 @@ Under D, "nett charge ±12" would produce no force, so the nett-charge counting 
 Under D nothing selects $n=1$, and differences are below 0.1 keV per PQ. V keeps the tetryon's $n=1$ but no other. Opposed faces are therefore
 not the missing principle.
 
-### 9.4 Fascia as "Higgs boson"
-
-Calling each charged fascia a Higgs boson changes no number here: $q=e/12$ per facet was already the input. The name conflicts with the
-measured particle, which is electrically neutral with a mass of 125 GeV. A fascia here has charge $e/12$ and energy 41.4 keV (lepton) or 25.9 MeV
-(baryon, 625 quanta), lower by factors of about 3,000,000 and 4,800.
-
-### 9.5 Checks
+### 9.4 Checks
 
 D kernel converged to $5\times10^{-5}$ between the two finest quadratures; its self-energy is 7% below the ideal parallel-plate value, as expected from
 edge fringing. The T column reproduces section 8.
+
+## 10. Rest energy is the PQ tessellation, not the charge field
+
+Correction from the framework's side: **charge is the topology of the quantum rotors (which way the PQs circulate and face), and rest
+mass-energy is the number of tessellated inductive PQs (the surface area).** Charge is not a substance with an energy of its own.
+
+| | PQs | $N\epsilon_{PQ}$ ($\epsilon_{PQ}=41.378$ keV) | measured |
+|---|---|---|---|
+| electron | 12 | 0.4965 MeV | 0.5110 MeV (2.8% higher) |
+| proton | 22,500 | 931.0 MeV | 938.3 MeV (0.8% higher) |
+| ratio | 1875 | 1875 | 1836.2 |
+
+**Where the error was.** Sections 1–9 put a classical charge $e/12$ on each PQ and integrated Coulomb's law between and within all twelve:
+$e^2/(4\pi\varepsilon_0L)=1.247$ MeV sets the scale, giving 0.989 MeV (pairs) + 0.326 MeV (self) = 1.315 MeV. The integral is right, but comparing it with
+the rest energy (the "2.6 times") assumed that charge stores energy in addition to the PQs. The framework does not say that.
+
+**What follows.**
+
+1. $E_{rest}=N\epsilon_{PQ}$. $J_{ij}$ inside a particle cannot be added to it; at most it describes how that energy is shared.
+2. The Coulomb plates then apply **between** particles (nett charge). Coulomb's law cannot also hold unchanged between the PQs **inside** one:
+   bringing twelve $-e/12$ PQs together against it would take 0.989 MeV, twice the electron's whole rest energy.
+3. So the internal energies and population trends in sections 3–9 are results for classical charges placed on the PQ geometry. They are not
+   established for the framework, **including the neutral tetryon's preference for $n=1$**.
+4. With $E=N\epsilon_{PQ}$ alone, energy per PQ is the same for every population, so energy does not select 1 or 625. The selection rule has to come
+   from the rotor topology or the inductive coupling, whose internal form is not yet given.
