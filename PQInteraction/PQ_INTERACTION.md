@@ -6,6 +6,10 @@ notes in this repository. Code: `pq_interaction.py`, `run_populations.py`; outpu
 **Status.** This is ordinary classical electromagnetism applied to the PQ geometry the
 framework postulates. It tests what follows *if* those postulates hold. It is not evidence for them.
 
+> **Revised.** Sections 1–6 contain the electric and circulation terms only. The ZPF diagrams also show an
+> in-plane N–S dipole, added in **section 7**. It changes two statements below: the hinge angle (3.4) and the
+> same-sign fascia (4). The alternating-fascia conclusion stands.
+
 ## 1. Result
 
 $$
@@ -35,7 +39,8 @@ $G^E,G^M$ are pure numbers fixed by separation and orientation.
 | flux held fixed | sets the minus sign on $G^M$ | repo ("ideal quantum inductor") |
 | charge spread uniformly on its support | — | **assumed here** |
 | current parallel to edges, $v=\Omega_Q/3L$ | — | **assumed here** ($\Omega_Q$ = speed × perimeter) |
-| rhombic support = apex + central sub-triangle | — | **assumed here**; the repo does not define it |
+| rhombic support = apex + central sub-triangle | — | confirmed by the ZPF and Permittivity diagrams |
+| alternating fascia: + apex-up, − apex-down | — | confirmed by the Permittivity diagram |
 
 Both the whole-triangle and rhombic supports were computed.
 
@@ -59,7 +64,7 @@ $\beta$ is therefore left free. The population conclusions below hold for every 
    term rather than opposing it, because sign and circulation are locked.
 2. For the whole-triangle support $|G^M|\le G^E$ exactly, so for $\beta\le1$ induction cannot reverse a sign.
 3. The rhombic field makes edge coupling depend on which way each apex points, by up to a factor of about 2.
-4. **The dihedral angle is not selected.** $J$ rises steadily as the hinge closes, so an unlike pair folds flat
+4. **The dihedral angle is not selected by these two terms** (but see section 7). $J$ rises steadily as the hinge closes, so an unlike pair folds flat
    and a like pair opens to 180°. 70.53° comes from imposed closure, not from an energy minimum.
 
 Tetryon pair energies ($\beta=0$ / $\beta=1$, in $k$): [4-0] +14.52 / +15.87; [3-1] 0 / 0; [2-2] −4.84 / −5.29.
@@ -116,5 +121,44 @@ among $n^2$ PQs) then appears to "predict" 25, but it returns roughly whatever $
 * $n^2$ same-sign PQs must equal one large triangle ($E\propto n^3$): satisfied to 1 part in $10^4$.
 * The magnetic tail matches the dipole–dipole law.
 * Solving the full mutual-inductance problem at fixed flux ($n\le7$, $\beta=1$) leaves both trends unchanged.
+* $G^N$ matches the dipole–dipole law at long range and Monte Carlo at contact (within 0.9 standard errors).
 * Not covered: quantum effects, radiation, non-uniform charge, partly filled shells, tetryons beyond $n=5$, and
   $n>60$ (extrapolated by the fit).
+
+## 7. Adding the in-plane N–S dipole (from the ZPF diagrams)
+
+Each PQ carries N in one base corner sub-triangle and S in the other, swapped between + and −. With pole strength $g$
+and $\gamma=g/(q_Qc)$:
+
+$$\boxed{J_{ij}=k\left[G^E_{ij}-\beta^2G^M_{ij}+\gamma^2G^N_{ij}\right]}$$
+
+$G^N$ is the pole–pole average over the corner sub-triangles. Because the poles swap with charge, $U_{ij}=s_is_jJ_{ij}$
+still holds. $G^E$ is now the rhombic one throughout. Code: `run_dipole.py`; output: `results_dipole.txt`.
+
+**Coefficients.** For edge-sharing PQs $G^N$ runs from −3.82 to +1.91 (coplanar) and −5.69 to +2.85 (70.53°), depending on
+apex orientation. At $\gamma\approx1$ it is as large as the electric term and can reverse the sign of $J$: like charges can attract.
+
+**Fascia populations** ($n\le60$, $\beta=0$ and $1$):
+
+| Fascia | Result |
+|---|---|
+| same sign, $\gamma^2\lesssim1.9$ | rises; smallest wins |
+| same sign, $\gamma^2\gtrsim1.9$ | **finite preferred population**, $n_*$ growing roughly as $\gamma$ (table below) |
+| alternating (the diagrammed fascia) | **no interior minimum for any $\gamma^2$ from 0.01 to 10⁴**. Above $\gamma^2\approx0.7$ a barrier appears at $n=2$–$3$, after which energy per PQ falls at every step up to $n=60$ |
+
+| $n_*$ (same sign, $\beta=0$) | 2 | 3 | 4 | 5 | 10 | 25 |
+|---|---|---|---|---|---|---|
+| $\gamma^2$ | 1.9–6.8 | 6.8–14 | 15–25 | 25–38 | 121–148 | 840–906 |
+
+So this is a genuine stability mechanism, but in the wrong fascia: it acts on same-sign PQs, while the framework's fascia
+alternates. It also hands the choice to $\gamma$: reaching 25 needs $g\approx29$–$30\,q_Qc$.
+
+**Hinge angle.** For some apex orientations an unlike pair now has a preferred angle, which moves with $\gamma^2$. It equals 70.53° only near
+$\gamma^2\approx0.64$ ($\beta=0$) or $0.76$ ($\beta=1$). Other orientations still fold shut or open flat.
+
+**What $\gamma$ should be.** The diagrams say electric energy is "directly proportional" to magnetic dipole energy but give no constant. If the
+two self-energies are equal, $\gamma^2=0.469$: the alternating fascia then falls at every step, same-sign rises at every step, and the
+preferred hinge angle is about 43° ($\beta=0$) or 27° ($\beta=1$), not 70.53°. No population is selected.
+
+**Unresolved.** "Charge polarity is opposed on opposite faces of the same quoin" is natural for circulation, but for $q_Q$ it would make a PQ's
+net charge zero by Gauss's law, turning the Coulomb term into a short-range one. Here $q_Q$ is a true charge.
